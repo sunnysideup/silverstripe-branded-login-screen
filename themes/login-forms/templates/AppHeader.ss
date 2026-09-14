@@ -29,9 +29,7 @@ body {
 }
 
 
-.dark-mode-enabled main.login-form * {
-    color: var(--color-form-text);
-}
+
 main.login-form {
     width: 550px;
     max-width: 100%;
@@ -150,6 +148,18 @@ main.login-form {
     }
 }
 
+
+body.dark-mode-enabled {
+    background-color: #000;
+    main.login-form  {
+        * {
+            color: var(--color-form-text);
+        }
+        input {
+            color: #fff;
+        }
+    }
+}
 
 @media (width >= 756px) {
     main.login-form {
