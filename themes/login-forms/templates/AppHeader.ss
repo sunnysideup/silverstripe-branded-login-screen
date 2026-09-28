@@ -1,162 +1,179 @@
 <style>
 :root {
-    <% if $SiteConfig.LoginScreenBackgroundColor %>--color-page-background: #$SiteConfig.LoginScreenBackgroundColor;<% end_if %>
-    <% if $SiteConfig.LoginScreenBoxColor %>--color-form-background: #$SiteConfig.LoginScreenBoxColor;<% end_if %>
-    <% if $SiteConfig.LoginScreenBoxColor %>--color-form-background-lighter: #{$SiteConfig.LoginScreenBoxColor}33;<% end_if %>
-    <% if $SiteConfig.LoginScreenTextColor %>--color-form-text: #$SiteConfig.LoginScreenTextColor;<% end_if %>
-    <% if $SiteConfig.LoginScreenLinkColor %>--color-link-primary: #$SiteConfig.LoginScreenLinkColor;<% end_if %>
-    <% if $SiteConfig.LoginScreenButtonColor %>--color-button-primary-background: #$SiteConfig.LoginScreenButtonColor;<% end_if %>
-    <% if $SiteConfig.LoginScreenButtonColor %>--color-button-primary-background-lighter: #{$SiteConfig.LoginScreenButtonColor}33;<% end_if %>
-    <% if $SiteConfig.LoginScreenButtonColor %>--color-button-primary-background-lightest: #{$SiteConfig.LoginScreenButtonColor}11;<% end_if %>
-    <% if $SiteConfig.LoginScreenButtonHoverColor %>--color-button-primary-hover-background: #$SiteConfig.LoginScreenButtonHoverColor;<% end_if %>
-    <% if $SiteConfig.LoginScreenButtonTextColor %>--color-button-primary-text: #$SiteConfig.LoginScreenButtonTextColor;<% end_if %>
-    <% if $SiteConfig.LoginScreenButtonTextHoverColor %>--color-button-primary-hover-text: #$SiteConfig.LoginScreenButtonTextHoverColor;<% end_if %>
+    /* Defaults */
+    --color-page-background: #f7f8fa;
+    --color-form-background: #fff;
+    --color-form-text: #000;
+    --color-link-primary: #0071c4;
+    --color-button-primary-background: #008a00;
+    --color-button-primary-hover-background: #006400;
+    --color-button-primary-text: #efefef;
+    --color-button-primary-hover-text: #fff;
+
+    /* CMS overrides */
+    <% with $SiteConfig %>
+    <% if $LoginScreenBackgroundColor %>--color-page-background: #{$LoginScreenBackgroundColor};<% end_if %>
+    <% if $LoginScreenBoxColor %>--color-form-background: #{$LoginScreenBoxColor};<% end_if %>
+    <% if $LoginScreenTextColor %>--color-form-text: #{$LoginScreenTextColor};<% end_if %>
+    <% if $LoginScreenLinkColor %>--color-link-primary: #{$LoginScreenLinkColor};<% end_if %>
+    <% if $LoginScreenButtonColor %>--color-button-primary-background: #{$LoginScreenButtonColor};<% end_if %>
+    <% if $LoginScreenButtonHoverColor %>--color-button-primary-hover-background: #{$LoginScreenButtonHoverColor};<% end_if %>
+    <% if $LoginScreenButtonTextColor %>--color-button-primary-text: #{$LoginScreenButtonTextColor};<% end_if %>
+    <% if $LoginScreenButtonTextHoverColor %>--color-button-primary-hover-text: #{$LoginScreenButtonTextHoverColor};<% end_if %>
+    <% end_with %>
+
+    /* Derived tints (follow whatever the button colour ends up being) */
+    --color-button-primary-background-lighter: color-mix(in srgb, var(--color-button-primary-background) 20%, transparent);
+    --color-button-primary-background-lightest: color-mix(in srgb, var(--color-button-primary-background) 7%, transparent);
 }
 
 body {
     display: flex;
-    justify-content: flex-start;
-    padding-top: 10vh;
-    display: flex;
     flex-direction: column;
-    align-content: center;
-    flex-wrap: nowrap;
     align-items: center;
-}
-.input.text {
-    background: #fff!important;
-    color: #333!important;
+    padding-top: 10vh;
+    background-color: var(--color-page-background);
 }
 
+a {
+    color: var(--color-link-primary);
+}
 
+.login-logo {
+    margin-block: 1rem;
+    text-align: center;
+}
 
 main.login-form {
     width: 550px;
     max-width: 100%;
+    background-color: var(--color-form-background);
+    color: var(--color-form-text);
+
+    h1,
+    h2 {
+        width: 100%;
+        padding-bottom: 1rem;
+        text-align: center;
+        color: var(--color-form-text) !important;
+    }
+
     .message {
         padding: 1rem 0;
         margin-bottom: 1rem;
         font-weight: bold;
+    }
+
+    .message,
+    .field .description,
+    .field label {
         color: var(--color-form-text);
     }
-    h1, h2 {
-        color: var(--color-form-text)!important;
-        padding-bottom: 1rem;
-        text-align: center;
-        width: 100%;
+
+    p,
+    form {
+        max-width: var(--sizing-content-width);
+        margin-inline: auto;
     }
+
+    .login-form__content {
+        margin-inline: auto;
+    }
+
+    /* Tabs */
     > ul {
-        list-style: none;
-        padding: 0;
         display: flex;
         gap: 1rem;
-        justify-content: flex-start;
-        margin-bottom: 0rem;
+        margin: 0;
+        padding: 0 0.5rem;
+        list-style: none;
         border-bottom: 2px solid var(--color-button-primary-background);
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-        padding-bottom: 0px;
+
         > li {
             text-align: center;
+
             > a {
-                text-decoration: none;
+                display: block;
                 padding: 0.5rem 1rem;
-                border-radius: 4px;
-                display: inline-block;
-                width: 100%;
-                border-bottom-left-radius: 0;
-                border-bottom-right-radius: 0;
+                border-radius: 4px 4px 0 0;
+                text-decoration: none;
                 color: var(--color-form-text);
                 background: var(--color-button-primary-background-lightest);
-            }
-            > a:hover {
-                background: var(--color-button-primary-hover-background);
-                text-decoration: none;
-                color: var(--color-button-primary-hover-text);
-            }
-            > a.active {
-                background: var(--color-button-primary-background);
-                color: var(--color-button-primary-text);
+
+                &:hover {
+                    color: var(--color-button-primary-hover-text);
+                    background: var(--color-button-primary-hover-background);
+                }
+
+                &.active {
+                    color: var(--color-button-primary-text);
+                    background: var(--color-button-primary-background);
+                }
             }
         }
     }
+
     > .form-tab {
         padding: 1rem;
         border: 2px solid var(--color-button-primary-background);
         border-top: none;
         border-radius: 0 0 8px 8px;
         background: var(--color-button-primary-background-lighter);
+
         > h3:first-child {
             display: none;
         }
     }
-    p {
-        max-width: var(--sizing-content-width);
-        margin-left: auto;
-        margin-right: auto;
-    }
-    form {
-        max-width: var(--sizing-content-width);
-        margin-left: auto;
-        margin-right: auto;
-        .field {
-            .description {
-                color: var(--color-form-text);
-            }
+
+    /* Fields */
+    .field {
+        input.text {
+            color: #333 !important;
+            background: #fff !important;
         }
-        label {
-            color: var(--color-form-text);
+
+        input.checkbox {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--color-button-primary-background);
+            cursor: pointer;
         }
     }
-    .login-form__content,
-    form {
-        margin-left: auto;
-        margin-right: auto;
-    }
+
+    /* Buttons */
     button,
-    input[type=submit] {
-        background: var(--color-button-primary-background)!important;
-        color: var(--color-button-primary-text)!important;
+    input[type="submit"] {
+        color: var(--color-button-primary-text) !important;
+        background: var(--color-button-primary-background) !important;
+
+        &:hover {
+            color: var(--color-button-primary-hover-text) !important;
+            background: var(--color-button-primary-hover-background) !important;
+            text-decoration: none !important;
+        }
     }
-    button:hover,
-    input[type=submit]:hover {
-        background: var(--color-button-primary-hover-background)!important;
-        text-decoration: none!important;
-        color: var(--color-button-primary-hover-text)!important;
-    }
+
     .btn-secondary {
-        background: transparent!important;
-        color: var(--color-button-primary-background)!important;
-        opacity: 0.7!important;
+        color: var(--color-button-primary-background) !important;
+        background: transparent !important;
+        opacity: 0.7 !important;
+
+        &:hover {
+            opacity: 1 !important;
+        }
     }
-    .btn-secondary:hover {
-        opacity: 1!important;
-    }
+
+    /* MFA */
     .mfa-feature-list-item__description {
         margin-left: 0;
     }
-    .mfa-register-backup-codes__container {
-        p {
-            margin-left: 0;
-            margin-right: 0;
-        }
-    }
+
     .mfa-register-backup-codes__container {
         width: fit-content;
-        margin-left: auto;
-        margin-right: auto;
-    }
-}
+        margin-inline: auto;
 
-
-body.dark-mode-enabled {
-    background-color: #000;
-    main.login-form  {
-        * {
-            color: var(--color-form-text);
-        }
-        input {
-            color: #fff;
+        p {
+            margin-inline: 0;
         }
     }
 }
@@ -167,16 +184,30 @@ body.dark-mode-enabled {
     }
 }
 
+/* Dark mode */
+body.dark-mode-enabled {
+    background-color: #000;
 
+    main.login-form {
+        * {
+            color: var(--color-form-text);
+        }
+
+
+        .field input.text {
+            color: #fff !important;
+            background: #333 !important;
+        }
+    }
+}
 </style>
 
-<p>
+<header class="login-logo">
     <a href="/">
-    <% if $SiteConfig.LoginScreenLogo %>
-        <img src="$SiteConfig.LoginScreenLogo.URL" alt="Logo" width="240">
-    <% else %>
-        <h1>$SiteConfig.Title</h1>
-    <% end_if %>
+        <% if $SiteConfig.LoginScreenLogo %>
+            <img src="$SiteConfig.LoginScreenLogo.URL" alt="$SiteConfig.Title.ATT" width="240">
+        <% else %>
+            <h1>$SiteConfig.Title</h1>
+        <% end_if %>
     </a>
-</p>
-
+</header>

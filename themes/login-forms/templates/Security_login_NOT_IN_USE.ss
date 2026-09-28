@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<%-- <!DOCTYPE html>
 <html lang="$ContentLocale">
     <head>
         <% if $SiteConfig.Title %>
@@ -45,4 +45,4 @@
             <% include AppFooter %>
         </footer>
     </body>
-</html>
+</html> --%>
