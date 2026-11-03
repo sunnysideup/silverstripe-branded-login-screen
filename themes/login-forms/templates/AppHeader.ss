@@ -141,6 +141,9 @@ main.login-form {
         margin-left: auto;
         margin-right: auto;
     }
+    input[type=submit] + input[type=submit]{
+        margin-top: 1rem;
+    }
 }
 
 
