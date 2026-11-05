@@ -34,6 +34,9 @@ main.login-form {
         font-weight: bold;
         color: #000;
     }
+    .message.error {
+        color: red!important;
+    }
     h1, h2 {
         color: var(--color-form-text)!important;
         padding-bottom: 1rem;
@@ -118,6 +121,26 @@ main.login-form {
         background: var(--color-button-primary-hover-background)!important;
         text-decoration: none!important;
         color: var(--color-button-primary-hover-text)!important;
+    }
+    /* clear keyboard focus indicator */
+    input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus,
+    select:focus,
+    textarea:focus,
+    .form-control:focus {
+        outline: 3px solid var(--color-button-primary-background, #0071C4)!important;
+        outline-offset: 1px;
+        border-color: var(--color-button-primary-background, #0071C4)!important;
+        box-shadow: 0 0 0 4px var(--color-button-primary-background-lighter, rgba(0, 113, 196, 0.2))!important;
+    }
+    input[type=checkbox]:focus-visible,
+    input[type=radio]:focus-visible,
+    button:focus-visible,
+    input[type=submit]:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+        outline: 3px solid var(--color-button-primary-background, #0071C4)!important;
+        outline-offset: 3px!important;
+        box-shadow: none;
     }
     .btn-secondary {
         background: transparent!important;
