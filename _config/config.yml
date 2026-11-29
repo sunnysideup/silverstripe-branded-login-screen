@@ -7,7 +7,7 @@ SilverStripe\LoginForms\EnablerExtension:
   login_themes:
     # insert before themes in vendor/silverstripe/login-forms/_config/theme.yml
     - 'sunnysideup/branded-login-screen:login-forms'
-
+  enable_dark_mode: false
 
 SilverStripe\SiteConfig\SiteConfig:
   extensions:

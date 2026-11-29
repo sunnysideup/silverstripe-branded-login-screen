@@ -64,6 +64,10 @@ main.login-form {
         font-weight: bold;
     }
 
+    .message.error {
+        color: red !important;
+    }
+
     .message,
     .field .description,
     .field label {
@@ -153,6 +157,27 @@ main.login-form {
         }
     }
 
+    /* clear keyboard focus indicator */
+    input:not([type=submit]):not([type=checkbox]):not([type=radio]):focus,
+    select:focus,
+    textarea:focus,
+    .form-control:focus {
+        outline: 3px solid var(--color-button-primary-background, #0071C4)!important;
+        outline-offset: 1px;
+        border-color: var(--color-button-primary-background, #0071C4)!important;
+        box-shadow: 0 0 0 4px var(--color-button-primary-background-lighter, rgba(0, 113, 196, 0.2))!important;
+    }
+    input[type=checkbox]:focus-visible,
+    input[type=radio]:focus-visible,
+    button:focus-visible,
+    input[type=submit]:focus-visible,
+    a:focus-visible,
+    [tabindex]:focus-visible {
+        outline: 3px solid var(--color-button-primary-background, #0071C4)!important;
+        outline-offset: 3px!important;
+        box-shadow: none;
+    }
+
     .btn-secondary {
         color: var(--color-button-primary-background) !important;
         background: transparent !important;
@@ -175,6 +200,9 @@ main.login-form {
         p {
             margin-inline: 0;
         }
+    }
+    input[type=submit] + input[type=submit] {
+        margin-top: 1rem;
     }
 }
 
