@@ -43,11 +43,7 @@
       "role": "lead developer"
     }
   ],
-  "yet-to-update": {
-    "tractorcow/silverstripe-colorpicker": {
-      "section": "require",
-      "current": "^4.2",
-      "reason": "no-compatible-stable-release"
-    }
+  "suggest": {
+    "tractorcow/silverstripe-colorpicker": "Not yet compatible with Silverstripe 6 (old constraint ^4.2); required by SiteConfigExtension ColorField"
   }
 }
