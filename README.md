@@ -8,11 +8,13 @@
 [![License](https://poser.pugx.org/sunnysideup/branded-login-screen/license)](https://packagist.org/packages/sunnysideup/branded-login-screen)
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/branded-login-screen/d/monthly)](https://packagist.org/packages/sunnysideup/branded-login-screen)
 
-## Documentation
+## TL;DR
 
--   [Developer Docs](docs/en/INDEX.md)
--   [User Guide](docs/en/userguide.md)
--   [API Docs](http://docs.ssmods.com/sunnysideup/branded-login-screen/classes.xhtml)
+Customization is done in the Login Screen Settings tab of the Site Config settings.
+
+### Outstanding issues (Silverstripe 6 review)
+
+- composer.json / src/SiteConfigExtension.php: `tractorcow/silverstripe-colorpicker` (ColorField) has no Silverstripe 6 compatible release (latest 4.2.1 supports ^4 || ^5); the class is missing so the SiteConfig CMS fields will fatal. Replace ColorField (e.g. with a TextField/custom colour input) or wait for a release. Severity: major.
 
 ## Requirements
 
