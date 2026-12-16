@@ -16,24 +16,14 @@
   "require": {
     "php": "^8.4",
     "silverstripe/framework": "^6.0",
-    "silverstripe/admin": "^3.0"
+    "tractorcow/silverstripe-colorpicker": "dev-master"
   },
   "require-dev": {
-    "sunnysideup/sswebpack_engine_only": "^5.0-dev",
-    "silverleague/ideannotator": "*",
-    "squizlabs/php_codesniffer": "^3.7",
-    "silverstripe/standards": "^1",
-    "phpstan/extension-installer": "^1.3"
   },
   "autoload": {
     "psr-4": {
       "Sunnysideup\\BrandedLoginScreen\\": "src/"
     }
-  },
-  "extra": {
-    "expose": [
-      "client/dist"
-    ]
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
@@ -43,8 +33,5 @@
       "email": "modules@sunnysideup.co.nz",
       "role": "lead developer"
     }
-  ],
-  "suggest": {
-    "tractorcow/silverstripe-colorpicker": "Not yet compatible with Silverstripe 6 (old constraint ^4.2); required by SiteConfigExtension ColorField"
-  }
+  ]
 }
