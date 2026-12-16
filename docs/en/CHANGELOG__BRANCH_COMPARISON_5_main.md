@@ -29,5 +29,4 @@ The `main` branch requires PHP 8.4 and Silverstripe framework 6 / admin 3, and n
 - Requires PHP `^8.4`. This is new.
 - `silverstripe/framework` changed from `^5.0` to `^6.0`. Sites on Silverstripe 5 cannot use this branch.
 - `silverstripe/admin` changed from `^2.0` to `^3.0`.
-- `tractorcow/silverstripe-colorpicker` (`^4.2`) was removed from `require` and is now only a `suggest`. It is not compatible with Silverstripe 6. The `SiteConfigExtension` `ColorField` depends on it, so the CMS colour fields may be missing or fail (unconfirmed). Fix: install a compatible colour picker, or check how the extension handles the missing module.
-- Dev dependencies: `phpunit/phpunit` was removed, and `sunnysideup/sswebpack_engine_only` changed from `5.x-dev` to `^5.0-dev`. Both affect development only.
+- `tractorcow/silverstripe-colorpicker` changed to `dev-master`
